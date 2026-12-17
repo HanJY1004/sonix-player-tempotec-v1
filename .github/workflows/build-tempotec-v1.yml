@@ -201,8 +201,9 @@ jobs:
         working-directory: sonix-player
         run: |
           export PATH="$PWD/rockbox-toolchain/bin:$PATH"
+          make freetype-target/lib/libfreetype.a -j1
+          make audio-target/lib/libwavpack.a -j1
           make target -j"$(nproc)"
-
 
       - name: Build v1.upt
         run: |
