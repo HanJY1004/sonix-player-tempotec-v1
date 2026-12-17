@@ -193,13 +193,16 @@ jobs:
             sonix-player/*.tar.gz
             sonix-player/*.tar.bz2
             sonix-player/*.tar.xz
-          key: v2-mips-target-${{ runner.os }}-${{ hashFiles('sonix-player/Makefile', 'sonix-player/rockboxdev/**') }}
+          key: v3-mips-target-${{ runner.os }}-${{ hashFiles('sonix-player/Makefile', 'sonix-player/rockboxdev/**') }}
           restore-keys: |
-            v2-mips-target-${{ runner.os }}-
+            v3-mips-target-${{ runner.os }}-
 
       - name: Build TempoTec V1 target binaries
         working-directory: sonix-player
-        run: make target -j"$(nproc)"
+        run: |
+          export PATH="$PWD/rockbox-toolchain/bin:$PATH"
+          make target -j"$(nproc)"
+
 
       - name: Build v1.upt
         run: |
