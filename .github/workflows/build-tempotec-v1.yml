@@ -198,7 +198,14 @@ jobs:
           key: v3-mips-target-${{ runner.os }}-${{ hashFiles('sonix-player/Makefile', 'sonix-player/rockboxdev/**') }}
           restore-keys: |
             v3-mips-target-${{ runner.os }}-
-
+            
+      - name: Build MIPS toolchain if missing
+        working-directory: sonix-player
+        run: |
+          if [ ! -d "rockbox-toolchain/bin" ]; then
+            make toolchain
+          fi
+          
       - name: Build TempoTec V1 target binaries
         working-directory: sonix-player
         run: |
