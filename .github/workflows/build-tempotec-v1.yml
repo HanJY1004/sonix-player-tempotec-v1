@@ -210,7 +210,7 @@ jobs:
         working-directory: sonix-player
         run: |
           export PATH="$PWD/rockbox-toolchain/bin:$PATH"
-          make "$PWD/freetype-target/lib/libfreetype.a" -j1
+          make "$PWD/freetype-target/lib/libfreetype.a" -j1 || { cat freetype-2.13.3/builds/unix/config.log; exit 1; }
           make "$PWD/audio-target/lib/libwavpack.a" -j1
           make target -j"$(nproc)"
 
